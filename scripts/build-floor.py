@@ -12,6 +12,7 @@ PHOTOS = ROOT / "assets" / "photos"
 SKIP = frozenset({"op002_18"})
 
 OPS = (
+    ("op005", "OP005", "Karlsruhe · KA:Ignite", "op005", "#c9a700", "#1d1d1b"),
     ("op003", "OP003", "Karlsruhe", "op003", "#e8c877", "#0b0b0c"),
     ("op0k4", "OP0K4", "Karlsruhe · Game Jam", "gamejam", "#ff6b4a", "#1d1d1b"),
     ("op0m4", "OP0M4", "München · Game Jam", "gamejam", "#179970", "#ffffff"),
@@ -20,6 +21,8 @@ OPS = (
 
 
 def op_key(name: str) -> str:
+    if name.startswith("op005_"):
+        return "op005"
     if name.startswith("op003_"):
         return "op003"
     if name.startswith("op002_"):
@@ -32,12 +35,12 @@ def op_key(name: str) -> str:
 
 
 def op_code(key: str) -> str:
-    return {"op003": "OP003", "op002": "OP002", "op0k4": "OP0K4", "op0m4": "OP0M4"}.get(key, "OP")
+    return {"op005": "OP005", "op003": "OP003", "op002": "OP002", "op0k4": "OP0K4", "op0m4": "OP0M4"}.get(key, "OP")
 
 
 def collect() -> dict[str, list[dict]]:
     buckets: dict[str, list[dict]] = {k: [] for k, *_ in OPS}
-    for folder in ("op003", "op002", "gamejam"):
+    for folder in ("op005", "op003", "op002", "gamejam"):
         if not (PHOTOS / folder).is_dir():
             continue
         for path in sorted((PHOTOS / folder).glob("*-800.webp")):
