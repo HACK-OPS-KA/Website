@@ -168,6 +168,11 @@ body { background: #1621bb; }
 .hp-ticket-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .hp-ticket-top .hp-wordmark { font-size: 16px; }
 .hp-ticket-pyr { width: 64%; align-self: center; }
+/* The ASCII pyramid (pyramid-spin.js): the still sets the size, the turning grid is overlaid at its offset. */
+.hp-ascii { position: relative; display: inline-block; }
+.hp-ascii-pre { margin: 0; font: 400 clamp(10px, 4.2vw, 20px)/1 var(--hp-mono), monospace; letter-spacing: 0; white-space: pre; }
+.hp-ascii-spin { position: absolute; pointer-events: none; }
+.hp-ticket-ascii { align-self: center; }
 .hp-ticket-bottom { display: grid; gap: 8px; }
 .hp .hp-ticket-op { font-size: clamp(32px, 3.6vw, 48px); line-height: 1; }
 .hp-ticket-name { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
@@ -353,6 +358,10 @@ body { background: #1621bb; }
 
 /* The game jam: two cities on one band, split by a stepped seam; winners in a row (GOG highlights) */
 .hp-w-band { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+/* The latest op: a full-width band, name on the left, its square key visual on the right. */
+.hp-w-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+.hp-feat-label { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+.hp-feat-kv { justify-self: end; width: 100%; max-width: 460px; }
 .hp-w-jam {
   --op-ink: #1d1d1b; --op-accent: #1d1d1b; --op-on-accent: #ffffff;
   background: var(--jam-a); color: var(--op-ink); overflow: hidden; isolation: isolate;

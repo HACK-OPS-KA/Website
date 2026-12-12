@@ -1,9 +1,82 @@
 {
-  "total": 117,
+  "total": 130,
   "skip": [
     "op002_18"
   ],
   "ops": [
+    {
+      "id": "op005",
+      "code": "OP005",
+      "place": "Karlsruhe \u00b7 KA:Ignite",
+      "count": 13,
+      "photos": [
+        {
+          "id": "op005_01",
+          "src": "/assets/photos/op005/op005_01-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_02",
+          "src": "/assets/photos/op005/op005_02-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_03",
+          "src": "/assets/photos/op005/op005_03-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_04",
+          "src": "/assets/photos/op005/op005_04-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_05",
+          "src": "/assets/photos/op005/op005_05-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_06",
+          "src": "/assets/photos/op005/op005_06-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_07",
+          "src": "/assets/photos/op005/op005_07-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_08",
+          "src": "/assets/photos/op005/op005_08-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_09",
+          "src": "/assets/photos/op005/op005_09-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_10",
+          "src": "/assets/photos/op005/op005_10-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_11",
+          "src": "/assets/photos/op005/op005_11-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_12",
+          "src": "/assets/photos/op005/op005_12-800.webp",
+          "code": "OP005"
+        },
+        {
+          "id": "op005_13",
+          "src": "/assets/photos/op005/op005_13-800.webp",
+          "code": "OP005"
+        }
+      ]
+    },
     {
       "id": "op003",
       "code": "OP003",
