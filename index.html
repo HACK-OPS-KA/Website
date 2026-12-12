@@ -47,8 +47,8 @@
               ><a href="https://luma.com/hackops" rel="noopener noreferrer">Luma<sup>↗</sup></a>
             </nav>
           </div>
-          <a class="hp-btn hp-btn-light hp-glow" href="https://luma.com/01bjklbs" rel="noopener noreferrer"
-            >Next event</a
+          <a class="hp-btn hp-btn-light hp-glow" href="https://luma.com/hackops" rel="noopener noreferrer"
+            >Follow on Luma</a
           >
         </div>
         <div class="hp-hero-3d" aria-hidden="true">
@@ -110,22 +110,25 @@
           </div>
         </div>
       </header>
-      <!-- ═══ 02 NEXT OP: the upcoming op in its own colours, key visual, how an op runs ═══ -->
-      <section
-        id="next"
-        class="hp-panel hp-op-look"
-        style="--op-base: #0e0e0e; --op-ink: #f6f5ee; --op-accent: #fff066; --op-on-accent: #1d1d1b"
-      >
+      <!-- ═══ 02 NEXT OP: the upcoming op in its own colours, key visual, how an op runs (or the "on its way" ticket) ═══ -->
+      <!-- No op announced: the section shows the "on its way" ticket. When the next op is announced, swap the
+           ticket for its key visual (see EDITING.md) and use class "hp-panel hp-op-look" with its --op-* colours in a style attribute. -->
+      <section id="next" class="hp-panel hp-light">
         <div class="hp-wrap">
-          <p class="hp-kicker hp-center">Next op · OP005</p>
-          <h2 class="hp-h2 hp-center">The next op is <em>KA:Ignite</em>.</h2>
-          <p class="hp-sub hp-center">A hardware hackathon at KIT Nova, Karlsruhe. 4–6 Dec 2026.</p>
+          <p class="hp-kicker hp-center">Next op</p>
+          <h2 class="hp-h2 hp-center">The next op is <em>on its way</em>.</h2>
+          <p class="hp-sub hp-center">Subscribe to the Luma calendar to stay updated.</p>
           <div class="hp-next">
-            <a class="hp-keyvisual hp-plain" href="https://luma.com/01bjklbs" rel="noopener noreferrer"
-              ><img
-                src="/assets/home/looks/ka-ignite.png"
-                alt="KA:IGNITE, a pixel sun on black. 04.–06.12.2026, KIT Nova, Karlsruhe."
-            /></a>
+            <div class="hp-ticket">
+              <div class="hp-ticket-top">
+                <span class="hp-wordmark">HACK//OPS</span><span class="hp-mono-s">Builder pass</span>
+              </div>
+              <span class="hp-ascii hp-ticket-ascii" data-spin></span>
+              <div class="hp-ticket-bottom">
+                <span class="hp-pixel hp-ticket-op" data-scramble>OP00N</span><span class="hp-ticket-name">Soon</span
+                ><span class="hp-mono-s">Follow us on Luma</span>
+              </div>
+            </div>
             <div class="hp-steps">
               <p class="hp-kicker">How an op runs</p>
               <div>
@@ -169,8 +172,8 @@
                   <div class="hp-acc-body"><p>If your team agrees, the project goes into the showcase.</p></div>
                 </details>
               </div>
-              <a class="hp-btn hp-btn-blue" href="https://luma.com/01bjklbs" rel="noopener noreferrer"
-                >Sign up for OP005</a
+              <a class="hp-btn hp-btn-blue" href="https://luma.com/hackops" rel="noopener noreferrer"
+                >Follow on Luma</a
               >
             </div>
           </div>
@@ -217,7 +220,7 @@
                 </li>
               </ol>
               <div class="hp-fork-act">
-                <a class="hp-btn hp-btn-blue" href="#next">See the next op</a
+                <a class="hp-btn hp-btn-blue" href="#ops">See the ops so far</a
                 ><a class="hp-link" href="https://luma.com/hackops" rel="noopener noreferrer">Follow on Luma ↗</a>
               </div>
             </article>
@@ -281,6 +284,27 @@
           <h2 class="hp-h2 hp-center">Every op, its <em>own world</em>.</h2>
         </div>
         <ol class="hp-quilt">
+          <li
+            class="hp-w hp-w-band hp-w-feature"
+            style="--op-base: #0e0e0e; --op-ink: #f6f5ee; --op-accent: #fff066; --op-on-accent: #1d1d1b"
+          >
+            <div class="hp-feat-label">
+              <header class="hp-w-head">
+                <span class="hp-w-tag hp-pixel">OP005</span><span class="hp-w-meta">4–6 Dec 2026 · Karlsruhe</span>
+              </header>
+              <h3 class="hp-w-name hp-pixel">KA:Ignite</h3>
+              <p class="hp-w-kind">Hardware Hackathon · with KAIRA at KIT nova</p>
+              <p class="hp-jam-spec">3 tracks · 26 teams · 26 builds</p>
+              <p class="hp-w-num"><b class="hp-pixel">100+</b><span>Participants</span></p>
+            </div>
+            <figure class="hp-w-kv hp-feat-kv">
+              <img
+                src="/assets/home/looks/ka-ignite.png"
+                alt="KA:IGNITE, a pixel sun on black. 04.–06.12.2026, KIT nova, Karlsruhe."
+                loading="lazy"
+              />
+            </figure>
+          </li>
           <li class="hp-w hp-w-band hp-w-jam" style="--jam-a: #ff6b4a; --jam-b: #179970">
             <div class="hp-jam-label">
               <header class="hp-w-head">
@@ -773,27 +797,27 @@
               <div class="hp-tally-row is-lead">
                 <dt><b>People</b><span>Signed up to build at one of our ops.</span></dt>
                 <dd class="hp-pixel">
-                  <span class="hp-sr">200+</span><span aria-hidden="true" data-count="202">200+</span>
+                  <span class="hp-sr">300+</span><span aria-hidden="true" data-count="310">300+</span>
                 </dd>
               </div>
               <div class="hp-tally-row">
                 <dt><b>Ops</b><span>From one evening to a weekend.</span></dt>
-                <dd class="hp-pixel"><span class="hp-sr">5</span><span aria-hidden="true" data-count="5">5</span></dd>
+                <dd class="hp-pixel"><span class="hp-sr">6</span><span aria-hidden="true" data-count="6">6</span></dd>
               </div>
               <div class="hp-tally-row">
                 <dt><b>Cities</b><span>Karlsruhe, Stuttgart, München.</span></dt>
                 <dd class="hp-pixel"><span class="hp-sr">3</span><span aria-hidden="true" data-count="3">3</span></dd>
               </div>
               <div class="hp-tally-row">
-                <dt><b>Teams</b><span>Formed at the ops, on our platform.</span></dt>
+                <dt><b>Teams</b><span>Formed at the ops.</span></dt>
                 <dd class="hp-pixel">
-                  <span class="hp-sr">23</span><span aria-hidden="true" data-count="23">23</span>
+                  <span class="hp-sr">49</span><span aria-hidden="true" data-count="49">49</span>
                 </dd>
               </div>
               <div class="hp-tally-row">
                 <dt><b>Builds</b><span>Games, gadgets and gloriously useless tools, all demoed live.</span></dt>
                 <dd class="hp-pixel">
-                  <span class="hp-sr">38+</span><span aria-hidden="true" data-count="38">38+</span>
+                  <span class="hp-sr">64+</span><span aria-hidden="true" data-count="64">64+</span>
                 </dd>
               </div>
             </dl>
@@ -886,8 +910,8 @@
         <div class="hp-wrap">
           <h2 class="hp-h2 hp-center">Come build at<br />the next op.</h2>
           <div class="hp-center hp-cta-row">
-            <a class="hp-btn hp-btn-light hp-glow" href="https://luma.com/01bjklbs" rel="noopener noreferrer"
-              >Sign up for OP005</a
+            <a class="hp-btn hp-btn-light hp-glow" href="https://luma.com/hackops" rel="noopener noreferrer"
+              >Follow on Luma</a
             ><a class="hp-link hp-mono-s" href="https://luma.com/hackops" rel="noopener noreferrer"
               >Or follow every op on Luma ↗</a
             >
@@ -911,7 +935,7 @@
           <div class="hp-faq-side">
             <h2 class="hp-h2">Frequently<br />asked questions</h2>
             <p class="hp-sub">Anything else: team@hackops.tech</p>
-            <a class="hp-btn hp-btn-blue" href="https://luma.com/01bjklbs" rel="noopener noreferrer">Next event</a>
+            <a class="hp-btn hp-btn-blue" href="https://luma.com/hackops" rel="noopener noreferrer">Follow on Luma</a>
           </div>
           <div class="hp-faq-list">
             <div>
@@ -1009,5 +1033,7 @@
       </footer>
     </div>
     <script type="module" src="/home.js?v=1"></script>
+    <script type="module" src="/pyramid-spin.js?v=1"></script>
+    <script type="module" src="/scramble.js?v=1"></script>
   </body>
 </html>
