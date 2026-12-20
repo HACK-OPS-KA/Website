@@ -28,7 +28,7 @@ window.CARD_COPY = {
       thanks: [
         [11.4, "Dear friend,"],
         [15.7, "This year, more"],
-        [18.4, "than 150"],
+        [18.4, "than 500"],
         [21.1, "people joined"],
         [23.8, "our ops to build"],
         [26.5, "robots, games and"],
@@ -61,14 +61,14 @@ window.CARD_COPY = {
     /* old auto-fitted letter, still used for languages without a `back` */
     letter: {
       thanks: p => [
-        "This year more than 150 people came to our ops and built robots, games and some very cursed AI. None of that happens without partners like you.",
+        "This year more than 500 people came to our ops and built robots, games and some very cursed AI. None of that happens without partners like you.",
         `Thank you for making ${p.op || "it all"} real!`,
         "Merry Christmas & see you in 2027!",
         "@sign",
         "P.S. - the photos are from this year's ops. Every face in there says thanks too!"
       ],
       hello: p => [
-        "HACK//OPS runs hackathons in and around Karlsruhe: a room full of builders and real prototypes by the end. In 2026 that was 5 ops and 150+ people.",
+        "HACK//OPS runs hackathons in and around Karlsruhe: a room full of builders and real prototypes by the end. In 2026 that was 5 ops and 500+ people.",
         `We'd love to build one with ${p.org || "you"} next year.`,
         "Merry Christmas & a happy new year!",
         "@sign",
@@ -91,14 +91,14 @@ window.CARD_COPY = {
     sign: p => (p.from ? `- ${p.from} & eure HACK//OPS Crew` : "- eure HACK//OPS Crew"),
     letter: {
       thanks: p => [
-        "Dieses Jahr kamen über 150 Leute zu unseren Ops und haben Roboter, Games und ziemlich verfluchte KI gebaut. Ohne Partner wie euch geht das alles nicht.",
+        "Dieses Jahr kamen über 500 Leute zu unseren Ops und haben Roboter, Games und ziemlich verfluchte KI gebaut. Ohne Partner wie euch geht das alles nicht.",
         p.op ? `Danke, dass ihr ${p.op} möglich gemacht habt!` : "Danke, dass ihr das möglich gemacht habt!",
         "Frohe Weihnachten & bis 2027!",
         "@sign",
         "P.S. - die Fotos sind von unseren Ops dieses Jahr. Jedes Gesicht darauf sagt auch Danke!"
       ],
       hello: p => [
-        "HACK//OPS macht Hackathons in und um Karlsruhe: ein Raum voller Leute, die bauen, und am Ende echte Prototypen. 2026 waren das 5 Ops und über 150 Leute.",
+        "HACK//OPS macht Hackathons in und um Karlsruhe: ein Raum voller Leute, die bauen, und am Ende echte Prototypen. 2026 waren das 5 Ops und über 500 Leute.",
         p.org ? `Nächstes Jahr würden wir gern eins mit ${p.org} bauen.` : "Nächstes Jahr würden wir gern eins mit euch bauen.",
         "Frohe Weihnachten & einen guten Rutsch!",
         "@sign",

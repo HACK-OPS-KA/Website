@@ -67,7 +67,7 @@
   .photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; background: #222; }
   .photos.behind { z-index: 0; }
   .photos.behind .photo { width: min(132px, 33vw); padding: 5px 5px 18px; pointer-events: none; }
-  .photos.behind .photo.group { width: min(176px, 40vw); }   /* team + group photos: a bit bigger, on top */
+  .photos.behind .photo.group { width: min(176px, 46vw); }   /* team + group photos: a bit bigger, on top */
 
   /* phones: the letter on the board is too small to read, so it also shows here once the tree is turned */
   .letter-plain { display: none; }
@@ -242,20 +242,23 @@
     // team + group photos first: each takes the cell where it shows most, clear of the ones already placed
     const groups = (window.CARD_GROUPS || []);
     const rankOf = f => groups.indexOf(f.dataset.src);
+    // they may go anywhere on a fine grid of spots (not just the pile's cells): phones have little room around the tree
+    const spots = [];
+    for (let u = 0; u <= 16; u++) for (let v = 0; v <= 20; v++) spots.push([W * u / 16, top + (H - top) * v / 20, 0, 0]);
     const free = cells.slice(), placed = [], centres = [];
     figs.filter(f => rankOf(f) >= 0).sort((a, b) => rankOf(a) - rankOf(b)).forEach(f => {
       const gw = f.offsetWidth, gh = f.offsetHeight;
       const at = (cx, cy) => [Math.min(Math.max(cx - gw / 2, 6), W - gw - 6), Math.min(Math.max(cy - gh / 2, top), H - gh - 6)];
       let best = 0, bestScore = -1;
-      free.forEach(([cx, cy], k) => {
+      spots.forEach(([cx, cy], k) => {
         const [x, y] = at(cx, cy);
         // mostly: how much you'd see; a little: how far from the group photos already placed (spreads them out)
         const far = centres.length ? Math.min(...centres.map(([u, v]) => Math.hypot(u - cx, v - cy))) / Math.hypot(W, H) : 0;
         const sc = seen(x, y, placed, gw, gh) + 0.6 * far;
         if (sc > bestScore) { bestScore = sc; best = k; }
       });
-      const [cx, cy, cw, ch] = free.splice(best, 1)[0];
-      let [x, y] = at(cx + (R() - 0.5) * cw * 0.2, cy + (R() - 0.5) * ch * 0.2);
+      const [cx, cy] = spots.splice(best, 1)[0];
+      const [x, y] = at(cx, cy);
       placed.push([x + gw * 0.15, y + gh * 0.15, x + gw * 0.85, y + gh * 0.85]);
       centres.push([cx, cy]);
       f.style.left = Math.round(x) + "px"; f.style.top = Math.round(y) + "px";
