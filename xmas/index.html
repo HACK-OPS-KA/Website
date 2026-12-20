@@ -67,6 +67,7 @@
   .photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; background: #222; }
   .photos.behind { z-index: 0; }
   .photos.behind .photo { width: min(132px, 33vw); padding: 5px 5px 18px; pointer-events: none; }
+  .photos.behind .photo.group { width: min(176px, 40vw); }   /* team + group photos: a bit bigger, on top */
 
   /* phones: the letter on the board is too small to read, so it also shows here once the tree is turned */
   .letter-plain { display: none; }
@@ -165,7 +166,8 @@
   const rng = seed => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const figs = CARD_PHOTOS.map(src => {
     const f = document.createElement("figure");
-    f.className = "photo";
+    f.className = "photo"; f.dataset.src = src;
+    if ((window.CARD_GROUPS || []).includes(src)) f.classList.add("group");
     const im = document.createElement("img");
     im.alt = ""; im.decoding = "async"; im.src = "photos/" + src;
     f.append(im);
@@ -190,7 +192,8 @@
     const side = wide();
     box.classList.add("behind");
     const S = stageEl.getBoundingClientRect(), W = S.width, H = S.height;
-    const pw = figs[0].offsetWidth, ph = figs[0].offsetHeight;
+    const plain = figs.find(f => !f.classList.contains("group")) || figs[0];
+    const pw = plain.offsetWidth, ph = plain.offsetHeight;
     const [tl, tt, tr, tb] = orn.screenBox().map((v, i) => v - (i % 2 ? S.top : S.left));
     const g = document.getElementById("greet");
     const gb = [g.offsetLeft - 16, g.offsetTop - 16, g.offsetLeft + g.offsetWidth + 16, g.offsetTop + g.offsetHeight + 16];
@@ -211,8 +214,58 @@
       if (!side) break;
     }
     for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
-    figs.forEach((f, i) => {
-      const [cx, cy, cw, ch] = cells[i % cells.length];
+
+    // how much of a photo at (x, y) you'd actually see: not off screen, not behind the tree, cable, greeting or hint
+    const TREE = [[9,76],[-9,76],[-9,61],[-28,61],[-14,39],[-21,39],[-7,19],[-13,19],[0,0],[13,19],[7,19],[21,39],[14,39],[28,61],[9,61]];
+    const inTree = (px, py) => {
+      const x = -29.05 + (px - tl) / (tr - tl) * 58.1, y = -1.05 + (py - tt) / (tb - tt) * 78.1;
+      let inside = false;
+      for (let i = 0, j = TREE.length - 1; i < TREE.length; j = i++) {
+        const [xi, yi] = TREE[i], [xj, yj] = TREE[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    };
+    const hn = document.getElementById("hint"), tc = (tl + tr) / 2;
+    const covers = [gb, [hn.offsetLeft, hn.offsetTop, hn.offsetLeft + hn.offsetWidth, hn.offsetTop + hn.offsetHeight], [tc - 30, tb - 10, tc + 30, H]];
+    const seen = (x, y, mine = [], w = pw, h = ph) => {
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) {
+        const px = x + (i + 0.5) * w / 6, py = y + (j + 0.5) * h / 5;
+        if (px < 0 || px > W || py < 0 || py > H || inTree(px, py)) continue;
+        if (covers.concat(mine).some(([l, t, r, b]) => px > l && px < r && py > t && py < b)) continue;
+        n++;
+      }
+      return n / 30;
+    };
+
+    // team + group photos first: each takes the cell where it shows most, clear of the ones already placed
+    const groups = (window.CARD_GROUPS || []);
+    const rankOf = f => groups.indexOf(f.dataset.src);
+    const free = cells.slice(), placed = [], centres = [];
+    figs.filter(f => rankOf(f) >= 0).sort((a, b) => rankOf(a) - rankOf(b)).forEach(f => {
+      const gw = f.offsetWidth, gh = f.offsetHeight;
+      const at = (cx, cy) => [Math.min(Math.max(cx - gw / 2, 6), W - gw - 6), Math.min(Math.max(cy - gh / 2, top), H - gh - 6)];
+      let best = 0, bestScore = -1;
+      free.forEach(([cx, cy], k) => {
+        const [x, y] = at(cx, cy);
+        // mostly: how much you'd see; a little: how far from the group photos already placed (spreads them out)
+        const far = centres.length ? Math.min(...centres.map(([u, v]) => Math.hypot(u - cx, v - cy))) / Math.hypot(W, H) : 0;
+        const sc = seen(x, y, placed, gw, gh) + 0.6 * far;
+        if (sc > bestScore) { bestScore = sc; best = k; }
+      });
+      const [cx, cy, cw, ch] = free.splice(best, 1)[0];
+      let [x, y] = at(cx + (R() - 0.5) * cw * 0.2, cy + (R() - 0.5) * ch * 0.2);
+      placed.push([x + gw * 0.15, y + gh * 0.15, x + gw * 0.85, y + gh * 0.85]);
+      centres.push([cx, cy]);
+      f.style.left = Math.round(x) + "px"; f.style.top = Math.round(y) + "px";
+      f.style.setProperty("--r", ((R() - 0.5) * 8).toFixed(1) + "deg");    // nearly straight
+      f.style.zIndex = 100 - rankOf(f);                                     // on top of the pile
+    });
+
+    // everyone else: the remaining cells (they pile up where there are more photos than cells)
+    figs.filter(f => rankOf(f) < 0).forEach((f, i) => {
+      const [cx, cy, cw, ch] = free[i % free.length];
       let x = cx - pw / 2 + (R() - 0.5) * cw * 0.8, y = cy - ph / 2 + (R() - 0.5) * ch * 0.8;
       if (side && hits(x, y, gb)) { x = cx - pw / 2; y = cy - ph / 2; }
       f.style.left = Math.round(x) + "px"; f.style.top = Math.round(y) + "px";

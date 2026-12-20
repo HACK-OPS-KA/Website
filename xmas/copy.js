@@ -1,7 +1,13 @@
 /* All words on the page, separate from the art. Draft copy: rewrite freely.
  * The letter is printed on the back of the tree, so shorter is better there. `p` = URL parameters: to, org, op, from. */
 /* polaroids: small 320×240 crops of this year's ops (photos/sm), no captions */
-window.CARD_PHOTOS = Array.from({ length: 64 }, (_, i) => `sm/p${String(i + 1).padStart(2, "0")}.webp`);
+window.CARD_PHOTOS = Array.from({ length: 64 }, (_, i) => `sm/p${String(i + 1).padStart(2, "0")}.webp`)
+  .filter(f => !/p0[128]\./.test(f))          // p01, p02, p08 are the group photos below, in better quality
+  .concat(["sm/g1.webp", "sm/g2.webp", "sm/g3.webp", "sm/g4.webp"]);
+/* the four big group photos (480×360, the rest are 320×240): they land on top, a bit bigger, where the tree,
+ * cable and greeting hide the least. Most important first: g1 KA:Ignite crowd, g2 the brick-room group,
+ * g3 Game Jam München, g4 Bare Metal. */
+window.CARD_GROUPS = ["sm/g1.webp", "sm/g2.webp", "sm/g3.webp", "sm/g4.webp"];
 
 window.CARD_COPY = {
   en: {
