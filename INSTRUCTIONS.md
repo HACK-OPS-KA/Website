@@ -51,6 +51,7 @@ under it and must not be renamed.
 | `firebase-init.js` | Shared Firebase bootstrap and the `EVENT_ID` constant. |
 | `firestore.rules` | Firestore security rules. The real enforcement layer. |
 | `projects.json` | The op//001 project list, as generated in the SLOPATHON repo. |
+| `xmas/` | Christmas 2026 e-card for partners (hackops.tech/xmas/, noindex): a three.js tree circuit board you plug in and turn, the letter printed on its back. `?v=thanks` partners we ran an op with, `?v=hello` partners we're in touch with, `&to=Name`. Words in `xmas/copy.js`; source, KiCad board and Figma notes live outside this repo (`HACKOPS/xmas-cards`). |
 | `archive/` | The old camera-world front page, slop museum and photo notice, kept at hackops.tech/archive/ (noindex). Uses `/site.css` and `/assets/` from the root. |
 | `CNAME` | Holds `hackops.tech`. This is what claims the custom domain. Do not delete. |
 | `.nojekyll` | Stops GitHub from running Jekyll over the files. |
