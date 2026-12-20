@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { boardKit } from "./pcb.js";
+import { boardKit } from "./pcb.js?v=3";
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 

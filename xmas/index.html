@@ -118,9 +118,9 @@
   The tree is a real PCB: <a href="pcb/hackops-xmas-tree-gerbers.zip">Gerbers</a> · <a href="pcb/tree.kicad_pcb">KiCad file</a>
 </footer>
 
-<script src="copy.js"></script>
+<script src="copy.js?v=3"></script>
 <script type="module">
-  import { mountOrnament } from "./ornament.js";
+  import { mountOrnament } from "./ornament.js?v=3";   // bump ?v= on every change: the CDN caches scripts for 4 h
 
   const q = new URLSearchParams(location.search);
   const clean = (s, max) => (s || "").replace(/\s+/g, " ").trim().slice(0, max);
