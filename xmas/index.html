@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>A card from HACK//OPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<!--
+  The tree PCB is the card. URL parameters (all optional):
+    v=thanks | hello   thanks = partners who made an op real, hello = in touch with us but no op together yet
+    to=Heidi           name under "Merry Christmas!" (the English letters are fixed, from Figma)
+    lang=de            German (still the older auto-fitted letter: org=, op=, from= only matter there)
+    mask=black         the black solder mask experiment
+    power=1            start plugged in (for screenshots)
+-->
+<style>
+  :root { --page: #0d0f12; --ink: #e8eaed; --mute: #8b919a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { overflow-x: hidden; }
+  body {
+    min-height: 100vh; color: var(--ink); overflow-x: hidden;
+    background: radial-gradient(90% 70% at 50% 38%, #171a20 0%, var(--page) 70%) fixed, var(--page);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+  main { position: relative; }
+  .stage { position: relative; height: 100vh; min-height: 560px; max-height: 1100px; }
+  .stage canvas { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+  .stage canvas:focus-visible { outline: 1px dashed #5c6570; outline-offset: -8px; }
+
+  .greet {
+    position: absolute; left: clamp(20px, 5vw, 80px); top: clamp(24px, 7vh, 80px); z-index: 4; pointer-events: none;
+    opacity: 0; transform: translateY(10px); transition: opacity .9s ease .25s, transform .9s cubic-bezier(.2,.8,.3,1) .25s;
+  }
+  body.powered .greet { opacity: 1; transform: none; }
+  .greet .wish { margin: 0 0 .35em; font-size: clamp(14px, 1.6vw, 20px); color: #9aa3ad; }
+  .greet h1 { margin: 0; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
+  .greet h1 .to { display: block; font-size: .5em; font-weight: 600; color: #9aa3ad; margin-top: .45em; letter-spacing: 0; }
+
+  .hint {
+    position: absolute; right: clamp(20px, 5vw, 80px); bottom: clamp(18px, 4vh, 40px); z-index: 2; margin: 0; text-align: right; font-size: 13px; color: var(--mute); letter-spacing: .04em; pointer-events: none;
+    transition: opacity .4s;
+  }
+  .hint { background: rgba(13,15,18,.82); padding: 6px 10px; border-radius: 8px; }   /* readable over the polaroids */
+  .hint b { color: var(--ink); font-weight: 600; }
+  .hint.pulse b { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+
+  /* polaroids: hidden behind the tree, they all jump out at once when it turns its back to you.
+     They sit behind the tree (under the canvas) and spread over the whole stage, on every screen. */
+  .stage canvas { position: absolute; z-index: 1; }
+  .photos { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; visibility: hidden; }
+  body.loaded .photos { visibility: visible; }
+  .photo {
+    position: absolute; left: 0; top: 0; width: 128px; margin: 0; padding: 6px 6px 22px; background: #f5f5f2;
+    box-shadow: 0 10px 24px rgba(0,0,0,.55); transform: rotate(var(--r, 0deg)) translate(var(--dx, 0px), var(--dy, 0px));
+    touch-action: none; cursor: grab; user-select: none; pointer-events: auto;
+  }
+  .photo.dragging { cursor: grabbing; z-index: 5; }
+  .photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; background: #222; }
+  .photos.behind { z-index: 0; }
+  .photos.behind .photo { width: min(132px, 33vw); padding: 5px 5px 18px; pointer-events: none; }
+
+  /* phones: the letter on the board is too small to read, so it also shows here once the tree is turned */
+  .letter-plain { display: none; }
+  @media (max-width: 760px) {
+    body[data-side="back"] .letter-plain {
+      display: block; margin: 18px auto 0; max-width: 520px; padding: 18px 18px 16px; width: calc(100% - 32px);
+      border: 1px solid #2a2f36; border-radius: 12px; background: #14171b; font-size: 14px; line-height: 1.55;
+    }
+    .letter-plain p { margin: 0 0 .8em; }
+    .stage { height: 100vh; height: 100svh; min-height: 520px; }   /* the whole screen: the tree is big here */
+    .hint { left: 12px; right: auto; max-width: 46%; text-align: left; bottom: 12px; z-index: 2;
+            background: rgba(13,15,18,.82); padding: 6px 9px; border-radius: 8px; }
+  }
+
+  /* loading: nothing shows until the tree and the photos are in */
+  .loader {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 14px;
+    background: var(--page); transition: opacity .5s ease, visibility 0s linear .5s;
+  }
+  body.loaded .loader { opacity: 0; visibility: hidden; }
+  .loader .chase { display: flex; gap: 7px; }
+  .loader .chase i { width: 7px; height: 7px; border-radius: 2px; background: #2a2f36; animation: chase 1.46s steps(1) infinite; }
+  .loader .chase i:nth-child(odd) { --c: #ff3b3b; } .loader .chase i:nth-child(3n) { --c: #36e07a; }
+  .loader .chase i:nth-child(4n) { --c: #ffc23a; } .loader .chase i:nth-child(5n) { --c: #4d7dff; }
+  @keyframes chase { 0%, 10% { background: var(--c, #e8eaed); box-shadow: 0 0 10px var(--c, #e8eaed); } 10.01%, 100% { background: #2a2f36; box-shadow: none; } }
+  .loader p { margin: 0; font-size: 11px; letter-spacing: .14em; color: #5c6570; }
+
+  footer { text-align: center; font-size: 12px; color: var(--mute); padding: 28px 16px 24px; line-height: 1.7; }
+  footer a { color: inherit; }
+  html.shot .hint, html.shot footer { display: none; }
+</style>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="loading">
+  <div class="chase"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p>HACK//OPS</p>
+</div>
+<main>
+  <section class="stage" id="stage">
+    <div class="greet" id="greet" aria-live="polite"><p class="wish" id="wish"></p><h1 id="banner"></h1></div>
+    <p class="hint pulse" id="hint"></p>
+    <div class="photos" id="photos"></div>
+  </section>
+  <div class="letter-plain" id="letterPlain" aria-hidden="true"></div>
+</main>
+<footer>
+  HACK<span style="color:#fb2c36">//</span>OPS · Karlsruhe · <a href="mailto:team@hackops.tech">team@hackops.tech</a> · <a href="https://hackops.tech">hackops.tech</a><br />
+  The tree is a real PCB: <a href="pcb/hackops-xmas-tree-gerbers.zip">Gerbers</a> · <a href="pcb/tree.kicad_pcb">KiCad file</a>
+</footer>
+
+<script src="copy.js"></script>
+<script type="module">
+  import { mountOrnament } from "./ornament.js";
+
+  const q = new URLSearchParams(location.search);
+  const clean = (s, max) => (s || "").replace(/\s+/g, " ").trim().slice(0, max);
+  const p = { to: clean(q.get("to"), 40), org: clean(q.get("org"), 40), op: clean(q.get("op"), 40), from: clean(q.get("from"), 30) };
+  const V = q.get("v") === "hello" ? "hello" : "thanks";
+  const L = q.get("lang") === "de" ? "de" : "en";
+  const C = CARD_COPY[L];
+  document.documentElement.lang = L;
+  document.title = C.title;
+  if (q.get("shot")) document.documentElement.classList.add("shot");
+
+  /* the letter: fixed lines from Figma (C.back), else the old auto-fitted paragraphs */
+  let letter, plain;
+  if (C.back && C.back[V]) {
+    const size = C.backSize || 1.9, lh = size * 1.32, asc = size * 1.02;   // JetBrains Mono: ascent 1.02, line 1.32
+    const rows = C.back[V];
+    letter = { lines: rows.flatMap(([y, ...ls]) => ls.map((text, k) => ({ text, y: y + asc + k * lh, size }))) };
+    plain = [];                                 // the same words as plain paragraphs, for phones
+    rows.forEach(([y, ...ls], i) => {
+      const t = ls.join(" "), prev = rows[i - 1];
+      const near = prev && y - (prev[0] + (prev.length - 1) * lh) < 0.6;
+      const runsOn = prev && !/[.,!?:]$/.test(prev[prev.length - 1]) && /^[a-z]/.test(t);
+      if (near || runsOn) plain[plain.length - 1] += " " + t; else plain.push(t);
+    });
+  } else {
+    const paras = C.letter[V](p).map(t => (t === "@sign" ? C.sign(p) : t));
+    letter = plain = [C.greeting(p), ...paras];
+  }
+
+  /* words */
+  document.getElementById("wish").textContent = C.wish;
+  document.getElementById("banner").textContent = C.banner;
+  if (p.to) { const s = document.createElement("span"); s.className = "to"; s.textContent = p.to; document.getElementById("banner").append(s); }
+  const hint = document.getElementById("hint");
+  const setHint = (text, pulse) => { hint.innerHTML = ""; const b = document.createElement("b"); b.textContent = text; hint.append(b); hint.classList.toggle("pulse", pulse); };
+  setHint(C.plug, true);
+  const lp = document.getElementById("letterPlain");
+  plain.forEach(t => { const el = document.createElement("p"); el.textContent = t; lp.append(el); });
+
+  /* polaroids */
+  const box = document.getElementById("photos");
+  const stageEl = document.getElementById("stage");
+  const rng = seed => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const figs = CARD_PHOTOS.map(src => {
+    const f = document.createElement("figure");
+    f.className = "photo";
+    const im = document.createElement("img");
+    im.alt = ""; im.decoding = "async"; im.src = "photos/" + src;
+    f.append(im);
+    box.append(f);
+    let sx, sy, dx = 0, dy = 0;
+    f.addEventListener("pointerdown", e => { sx = e.clientX - dx; sy = e.clientY - dy; f.setPointerCapture(e.pointerId); f.classList.add("dragging"); });
+    f.addEventListener("pointermove", e => {
+      if (!f.classList.contains("dragging")) return;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      f.style.setProperty("--dx", dx + "px"); f.style.setProperty("--dy", dy + "px");
+    });
+    const up = () => f.classList.remove("dragging");
+    f.addEventListener("pointerup", up); f.addEventListener("pointercancel", up);
+    return f;
+  });
+  const photosLoaded = Promise.all(figs.map(f => f.firstChild.decode().catch(() => {})));
+
+  // where each one lands: random, but the same every visit
+  const wide = () => innerWidth >= 1000 && stageEl.clientHeight >= 600;
+  function layoutPhotos() {
+    if (!orn || !figs.length) return;
+    const side = wide();
+    box.classList.add("behind");
+    const S = stageEl.getBoundingClientRect(), W = S.width, H = S.height;
+    const pw = figs[0].offsetWidth, ph = figs[0].offsetHeight;
+    const [tl, tt, tr, tb] = orn.screenBox().map((v, i) => v - (i % 2 ? S.top : S.left));
+    const g = document.getElementById("greet");
+    const gb = [g.offsetLeft - 16, g.offsetTop - 16, g.offsetLeft + g.offsetWidth + 16, g.offsetTop + g.offsetHeight + 16];
+    const hits = (x, y, [l, t, r, b]) => x < r && x + pw > l && y < b && y + ph > t;
+    const R = rng(2026);
+    // spread evenly: a jittered grid over the stage (wide screens: clear of the greeting; phones: below it),
+    // photos may bleed a little off the edges. More photos than cells on phones = they pile up.
+    const top = side ? 8 : gb[3], x0 = -pw * 0.25, x1 = W - pw * 0.75, y0 = top - ph * 0.1, y1 = H - ph * 0.55;
+    let cells = [];
+    for (let d = 1; d < 3 && cells.length < figs.length; d += 0.15) {
+      const aw = x1 - x0, ah = Math.max(1, y1 - y0);
+      const cols = Math.max(1, Math.round(Math.sqrt(figs.length * d * aw / ah))), rows = Math.max(1, Math.ceil(figs.length * d / cols));
+      cells = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const cx = x0 + pw / 2 + (c + 0.5) * aw / cols, cy = y0 + ph / 2 + (r + 0.5) * ah / rows;   // cell centres
+        if (!side || !hits(cx - pw / 2, cy - ph / 2, gb)) cells.push([cx, cy, aw / cols, ah / rows]);
+      }
+      if (!side) break;
+    }
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    figs.forEach((f, i) => {
+      const [cx, cy, cw, ch] = cells[i % cells.length];
+      let x = cx - pw / 2 + (R() - 0.5) * cw * 0.8, y = cy - ph / 2 + (R() - 0.5) * ch * 0.8;
+      if (side && hits(x, y, gb)) { x = cx - pw / 2; y = cy - ph / 2; }
+      f.style.left = Math.round(x) + "px"; f.style.top = Math.round(y) + "px";
+      f.style.setProperty("--r", ((R() - 0.5) * 24).toFixed(1) + "deg");
+    });
+  }
+
+  let orn = null;
+  function photosTo(side, instant) {
+    if (!figs.length || !orn) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [cx, cy] = orn.screenCenter();
+    const R = rng(7);
+    figs.forEach(f => {
+      f.getAnimations().forEach(a => a.cancel());
+      const prev = f.style.translate; f.style.translate = "none";
+      const r = f.getBoundingClientRect(); f.style.translate = prev;
+      const x = cx - (r.left + r.width / 2), y = cy - (r.top + r.height / 2);
+      const hidden = { translate: `${x}px ${y}px`, scale: "0.3", rotate: "0deg", opacity: 0 };
+      if (side === "back") {
+        Object.assign(f.style, { translate: "", scale: "", rotate: "", opacity: "", pointerEvents: "" });
+        if (still || instant) return;
+        // explode: all at once, straight out from behind the tree to their spots, fast then slowing down
+        const spin = (R() - 0.5) * 300, over = 0.04 + R() * 0.04;
+        f.animate([
+          { ...hidden, rotate: `${spin}deg` },
+          { opacity: 1, offset: 0.06 },
+          { translate: `${-x * over}px ${-y * over}px`, scale: "1.04", rotate: `${-spin * 0.03}deg`, opacity: 1, offset: 0.72 },   // flies a touch past …
+          { translate: "0px 0px", scale: "1", rotate: "0deg", opacity: 1 },                                                         // … and settles
+        ], { duration: 620 + R() * 220, delay: 40, easing: "cubic-bezier(.08,.82,.2,1)", fill: "backwards" });
+      } else {
+        const done = () => Object.assign(f.style, hidden, { opacity: "0", pointerEvents: "none" });
+        if (still || instant || f.style.opacity === "0") return done();
+        f.animate([{ translate: "0px 0px", scale: "1", opacity: 1 }, { ...hidden, offset: 1 }],
+          { duration: 380, easing: "cubic-bezier(.5,0,.75,0)" }).onfinish = done;
+      }
+    });
+  }
+
+  const stage = document.getElementById("stage");
+  try {
+    orn = await mountOrnament(stage, {
+      base: "pcb/", mask: q.get("mask") === "black" ? "black" : "green",
+      back: letter, label: C.ornament,
+      reserveTop: () => { const g = document.getElementById("greet"); return g.offsetTop + g.offsetHeight + 6; },
+      onPower() {
+        document.body.classList.add("powered");
+        setHint(C.turn, false);
+      },
+      onSide(side) {
+        document.body.dataset.side = side;
+        photosTo(side);
+      },
+    });
+    layoutPhotos();
+    photosTo("front", true);
+    addEventListener("resize", () => { layoutPhotos(); photosTo(orn.side, true); });
+    document.addEventListener("visibilitychange", () => orn.setActive(!document.hidden));
+    if (q.get("power") === "1") orn.plugIn();
+    window.ornament = orn;
+  } catch (e) {
+    console.error("ornament:", e);
+    hint.textContent = "";
+  }
+  // the loader goes once the tree is drawn and the photos are in (or after a few seconds, with whatever is there)
+  await Promise.race([photosLoaded, new Promise(r => setTimeout(r, 6000))]);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  document.body.classList.add("loaded");
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>
